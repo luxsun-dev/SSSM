@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SSSM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 再利用するベクターアイコン定義 -->
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3Z"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3Z"/><circle cx="13" cy="14" r="2.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v7H4V6h7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 6v6h-6M4 18v-6h6"/><path d="M18 9a7 7 0 0 0-12-2L4 12m16 0-2 5a7 7 0 0 1-12-2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 17 5-5 4 4 3-3 6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.7l6.2-.9Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <!-- スプラッシュ／起動診断画面 -->
+  <div id="splash" class="splash">
+    <img src="../assets/logo.svg" alt="">
+    <h1>SSSM</h1>
+    <p data-i18n="starting">Starting SSSM…</p>
+    <div id="startup-actions" class="button-row wrap hidden">
+      <button id="startup-retry" class="button primary" data-i18n="retry">Retry</button>
+      <button id="startup-logs" class="button secondary" data-i18n="open_logs">Open logs</button>
+      <button id="startup-data" class="button secondary" data-i18n="open_data">Open data folder</button>
+      <button id="startup-settings" class="button secondary" data-i18n="settings">Settings</button>
+      <button id="startup-exit" class="button secondary" data-i18n="exit">Exit</button>
+    </div>
+  </div>
+
+  <!-- メインヘッダバー -->
+  <header class="topbar">
+    <button class="brand" id="home-btn" aria-label="SSSM">
+      <img src="../assets/logo.svg" alt="">
+      <span>SSSM</span>
+    </button>
+    <div class="toolbar">
+      <button id="memories-btn" class="button secondary memories-trigger">
+        <img class="memories-btn-icon" src="../assets/memories.svg" alt="">
+        <span data-i18n="memories">Memories</span>
+      </button>
+      <label class="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="search" type="search" data-i18n-placeholder="search_games" autocomplete="off">
+        <kbd>Ctrl K</kbd>
+      </label>
+      <select id="sort" class="control" aria-label="Sort games">
+        <option value="name" data-i18n="sort_name">Name</option>
+        <option value="count" data-i18n="sort_count">Screenshot count</option>
+        <option value="latest" data-i18n="sort_recent">Recently captured</option>
+      </select>
+      <select id="language" class="control language" aria-label="Language"></select>
+      <button id="settings-btn" class="icon-button" aria-label="Settings">
+        <svg><use href="#i-settings"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ライブラリ（ゲーム一覧）ビュー -->
+  <main id="library-view" class="view">
+    <div class="content-shell">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow" data-i18n="library">LIBRARY</p>
+          <h1 data-i18n="your_screenshots">Your screenshots</h1>
+          <p id="library-summary" class="muted"></p>
+        </div>
+        <div class="library-actions">
+          <button id="rescan-btn" class="button secondary">
+            <svg><use href="#i-refresh"/></svg>
+            <span data-i18n="rescan">Rescan</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ライブラリ絞り込み・お気に入り優先コントロール -->
+      <section class="library-controls">
+        <div id="library-filter" class="segmented" role="group">
+          <button type="button" class="seg-btn active" data-filter="all" data-i18n="filter_all">All</button>
+          <button type="button" class="seg-btn" data-filter="favorites" data-i18n="filter_favorites">Favorites</button>
+          <button type="button" class="seg-btn" data-filter="steam" data-i18n="filter_steam">Steam</button>
+          <button type="button" class="seg-btn" data-filter="manual" data-i18n="filter_manual">Manual folders</button>
+        </div>
+        <label class="toggle-chip">
+          <input id="favorite-first" type="checkbox">
+          <span data-i18n="favorite_first">Favorites first</span>
+        </label>
+      </section>
+
+      <div id="games-grid" class="games-grid"></div>
+      <div id="library-empty" class="empty hidden">
+        <div class="empty-icon"><svg><use href="#i-image"/></svg></div>
+        <h2 id="empty-title"></h2>
+        <p id="empty-body"></p>
+        <div id="empty-actions"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ゲーム詳細（スクリーンショット一覧）ビュー -->
+  <section id="detail-view" class="view detail hidden">
+    <header class="detail-bar">
+      <button type="button" class="icon-button section-home" aria-label="Back to library">
+        <img src="../assets/logo.svg" alt="">
+      </button>
+      <button id="detail-back" class="icon-button" aria-label="Back to library">
+        <svg><use href="#i-back"/></svg>
+      </button>
+      <div class="detail-title">
+        <h1 id="detail-name"></h1>
+        <p id="detail-meta" class="muted"></p>
+      </div>
+      <div class="detail-actions">
+        <label class="shot-filter">
+          <svg><use href="#i-search"/></svg>
+          <input id="shot-filter" type="search" data-i18n-placeholder="filter_shots" autocomplete="off">
+        </label>
+        <select id="shot-sort" class="control" aria-label="Recently captured">
+          <option value="newest" data-i18n="newest">Newest first</option>
+          <option value="oldest" data-i18n="oldest">Oldest first</option>
+        </select>
+        <div id="shot-density" class="segmented compact" role="group">
+          <button type="button" class="seg-btn" data-density="small" data-i18n="density_small">Small</button>
+          <button type="button" class="seg-btn active" data-density="medium" data-i18n="density_medium">Medium</button>
+          <button type="button" class="seg-btn" data-density="large" data-i18n="density_large">Large</button>
+        </div>
+        <button id="select-btn" class="button secondary">
+          <svg><use href="#i-check"/></svg>
+          <span data-i18n="select">Select</span>
+        </button>
+        <button id="select-all-btn" class="button secondary hidden">
+          <span data-i18n="select_all">Select all</span>
+        </button>
+        <button id="clear-selection-btn" class="button secondary hidden">
+          <span data-i18n="clear_selection">Clear selection</span>
+        </button>
+        <button id="delete-selected" class="button danger hidden">
+          <svg><use href="#i-trash"/></svg>
+          <span></span>
+        </button>
+        <button id="open-folder" class="button secondary">
+          <svg><use href="#i-folder"/></svg>
+          <span data-i18n="open_folder">Open folder</span>
+        </button>
+      </div>
+    </header>
+    <div id="shots-scroll" class="shots-scroll">
+      <div id="shots-grid" class="shots-grid"></div>
+      <div id="shots-sentinel"></div>
+      <div id="shots-empty" class="empty hidden">
+        <div class="empty-icon"><svg><use href="#i-image"/></svg></div>
+        <h2 data-i18n="no_screenshots">No screenshots</h2>
+        <p data-i18n="no_screenshots_body">Capture a screenshot in Steam, then rescan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 思い出スライドショービュー -->
+  <section id="memories-view" class="memories hidden">
+    <header>
+      <div class="memories-title">
+        <button type="button" class="icon-button section-home" aria-label="Back to library">
+          <svg><use href="#i-back"/></svg>
+        </button>
+        <img class="memories-header-icon" src="../assets/memories.svg" alt="">
+        <h1 data-i18n="memories">Memories</h1>
+      </div>
+      <div id="memory-speed" role="group">
+        <button type="button" class="button secondary" data-speed="8000">▷</button>
+        <button type="button" class="button secondary active" data-speed="5000">▷▷</button>
+        <button type="button" class="button secondary" data-speed="3000">▷▷▷</button>
+      </div>
+      <button id="memory-close" class="icon-button" aria-label="Close">
+        <svg><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <h2 id="memory-month"></h2>
+    <div class="memory-stage">
+      <img id="memory-image" alt="">
+      <div id="memory-empty" class="memories-empty hidden">
+        <img class="memories-empty-icon" src="../assets/memories.svg" alt="">
+        <p class="muted" data-i18n="memories_empty">No past Steam screenshots yet. New captures will become memories.</p>
+      </div>
+    </div>
+    <p id="memory-caption"></p>
+    <p id="memory-count" class="muted"></p>
+    <div id="memory-controls" class="button-row">
+      <button id="memory-prev" class="button secondary" data-i18n="previous">Previous</button>
+      <button id="memory-play" class="button primary" data-i18n="play">Play</button>
+      <button id="memory-next" class="button secondary" data-i18n="next">Next</button>
+    </div>
+  </section>
+
+  <!-- ライトボックスビューア（3段グリッド構成） -->
+  <div id="viewer" class="viewer hidden" role="dialog" aria-modal="true">
+    <header class="viewer-header">
+      <div class="viewer-zoom-bar">
+        <button id="viewer-zoom-out" class="icon-button glass" aria-label="Zoom out"><svg><use href="#i-zoom-out"/></svg></button>
+        <span id="viewer-zoom-label" class="viewer-zoom-label">100%</span>
+        <button id="viewer-zoom-in" class="icon-button glass" aria-label="Zoom in"><svg><use href="#i-zoom-in"/></svg></button>
+        <button id="viewer-zoom-fit" class="button glass" data-i18n="zoom_100">100%</button>
+        <button id="viewer-info-toggle" class="icon-button glass" aria-label="Details"><svg><use href="#i-info"/></svg></button>
+      </div>
+      <div class="viewer-tools">
+        <button id="viewer-copy" class="button glass">
+          <svg><use href="#i-copy"/></svg>
+          <span data-i18n="copy">Copy</span>
+        </button>
+        <button id="viewer-reveal" class="button glass">
+          <svg><use href="#i-locate"/></svg>
+          <span data-i18n="reveal_in_explorer">Reveal in folder</span>
+        </button>
+        <button id="viewer-open" class="button glass">
+          <svg><use href="#i-open"/></svg>
+          <span data-i18n="open_external">Open</span>
+        </button>
+        <button id="viewer-delete" class="button danger">
+          <svg><use href="#i-trash"/></svg>
+          <span data-i18n="delete">Delete</span>
+        </button>
+        <button id="viewer-close" class="icon-button glass" aria-label="Close">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="viewer-body">
+      <div id="viewer-stage" class="viewer-stage"><img id="viewer-image" alt=""></div>
+      <button id="viewer-prev" class="viewer-nav prev" aria-label="Previous"><svg><use href="#i-back"/></svg></button>
+      <button id="viewer-next" class="viewer-nav next" aria-label="Next"><svg><use href="#i-back"/></svg></button>
+      <aside id="viewer-details" class="viewer-details hidden" aria-live="polite"></aside>
+    </div>
+    <footer class="viewer-footer">
+      <div id="viewer-info" class="viewer-info"></div>
+    </footer>
+  </div>
+
+  <!-- 設定ドロワー -->
+  <aside id="settings" class="settings hidden" role="dialog" aria-modal="true">
+    <div class="settings-backdrop"></div>
+    <div class="settings-panel">
+      <header>
+        <button type="button" class="icon-button section-home" aria-label="Back to library">
+          <img src="../assets/logo.svg" alt="">
+        </button>
+        <div>
+          <p class="eyebrow" data-i18n="preferences">PREFERENCES</p>
+          <h1 data-i18n="settings">Settings</h1>
+        </div>
+        <button id="settings-close" class="icon-button" aria-label="Close">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </header>
+      <nav id="settings-nav">
+        <button class="active" data-section="general" data-i18n="general">General</button>
+        <button data-section="steam" data-i18n="steam">Steam</button>
+        <button data-section="screenshots" data-i18n="screenshots">Screenshots</button>
+        <button data-section="privacy" data-i18n="privacy">Privacy</button>
+        <button data-section="cache" data-i18n="cache">Cache</button>
+        <button data-section="about" data-i18n="about">About</button>
+      </nav>
+      <div class="settings-content">
+        <section data-settings-section="general">
+          <h2 data-i18n="general">General</h2>
+          <div class="setting-row">
+            <div><strong data-i18n="language">Language</strong><small data-i18n="language_hint">Changes apply immediately.</small></div>
+            <select id="settings-language" class="control"></select>
+          </div>
+          <div class="setting-row">
+            <div><strong data-i18n="theme">Theme</strong><small data-i18n="dark_optimized">Dark is optimized for v1.0.</small></div>
+            <select id="theme" class="control">
+              <option value="system" data-i18n="system">System</option>
+              <option value="dark" data-i18n="dark">Dark</option>
+              <option value="light" data-i18n="light">Light</option>
+            </select>
+          </div>
+          <div class="setting-row stacked">
+            <strong data-i18n="data_location">Data location</strong>
+            <code id="data-path"></code>
+            <button id="open-data" class="button secondary">
+              <svg><use href="#i-folder"/></svg>
+              <span data-i18n="open_data">Open data folder</span>
+            </button>
+          </div>
+          <div class="setting-row">
+            <div><strong data-i18n="version">Version</strong></div>
+            <span id="version"></span>
+          </div>
+        </section>
+
+        <section data-settings-section="steam" class="hidden">
+          <h2>Steam</h2>
+          <div class="setting-row stacked">
+            <strong data-i18n="detected_location">Detected location</strong>
+            <code id="steam-path"></code>
+            <div class="button-row">
+              <button id="redetect-steam" class="button secondary">
+                <svg><use href="#i-refresh"/></svg>
+                <span data-i18n="redetect">Redetect</span>
+              </button>
+              <button id="choose-steam" class="button secondary">
+                <svg><use href="#i-folder"/></svg>
+                <span data-i18n="choose_folder">Choose folder</span>
+              </button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div><strong data-i18n="steam_account">Steam account</strong><small data-i18n="steam_account_hint">Choose which local account to browse.</small></div>
+            <select id="account" class="control"></select>
+          </div>
+        </section>
+
+        <section data-settings-section="screenshots" class="hidden">
+          <h3 data-i18n="realtime_monitoring">Realtime monitoring</h3>
+          <small id="live-status" class="muted"></small>
+          <p class="muted" data-i18n="realtime_hint">New Steam screenshots appear automatically in SSSM.</p>
+          <h2 data-i18n="screenshots">Screenshots</h2>
+          <p class="muted" data-i18n="folders_hint">Only Steam and folders you add are scanned.</p>
+          <div id="manual-folders" class="folder-list"></div>
+          <button id="add-folder" class="button primary">
+            <svg><use href="#i-folder"/></svg>
+            <span data-i18n="add_folder">Add folder</span>
+          </button>
+        </section>
+
+        <section data-settings-section="privacy" class="hidden">
+          <h2 data-i18n="privacy">Privacy</h2>
+          <label class="setting-row">
+            <span data-i18n="streamer_mode">Streamer Mode</span>
+            <input id="streamer-mode" type="checkbox">
+          </label>
+          <p class="muted privacy-hint" data-i18n="streamer_hint"></p>
+          <h3 data-i18n="hidden_games">Hidden games</h3>
+          <label class="show-hidden-toggle">
+            <input id="show-hidden-games" type="checkbox">
+            <span data-i18n="show_hidden_games">Show hidden games</span>
+          </label>
+          <div id="hidden-list"></div>
+        </section>
+
+        <section data-settings-section="cache" class="hidden">
+          <h2 data-i18n="cache">Cache</h2>
+          <div class="cache-grid">
+            <div><small data-i18n="cache_size">Total size</small><strong id="cache-size"></strong></div>
+            <div><small data-i18n="artwork">Game artwork</small><strong id="cache-thumbs"></strong></div>
+            <div><small data-i18n="metadata_count">Game metadata</small><strong id="cache-meta"></strong></div>
+            <div><small data-i18n="last_updated">Last updated</small><strong id="cache-updated"></strong></div>
+          </div>
+          <code id="cache-path"></code>
+          <p class="safe-note"><svg><use href="#i-info"/></svg><span data-i18n="cache_safe">Clearing cache never deletes your Steam screenshots.</span></p>
+          <div class="button-row wrap">
+            <button id="refresh-meta" class="button primary">
+              <svg><use href="#i-refresh"/></svg>
+              <span data-i18n="refresh_metadata">Refresh game info</span>
+            </button>
+            <button id="refresh-art" class="button secondary" data-i18n="current_art">Refresh current-language artwork</button>
+            <button id="cache-delete" class="button secondary" data-i18n="cache_delete">Clear cache…</button>
+          </div>
+          <details id="cache-advanced">
+            <summary data-i18n="advanced_cache">Advanced cache tools</summary>
+            <div class="button-row wrap">
+              <button class="button secondary clear-cache" data-kind="current" data-i18n="clear_current">Clear current-language artwork</button>
+              <button class="button secondary clear-cache" data-kind="artwork" data-i18n="clear_artwork">Clear all game artwork</button>
+              <button class="button secondary clear-cache" data-kind="thumbnails" data-i18n="clear_thumbnails">Clear thumbnails</button>
+              <button class="button secondary clear-cache" data-kind="metadata" data-i18n="clear_metadata">Clear game info</button>
+              <button class="button danger clear-cache" data-kind="all" data-i18n="clear_all_cache">Clear all cache</button>
+              <button id="refresh-thumbs" class="button secondary">
+                <svg><use href="#i-refresh"/></svg>
+                <span data-i18n="refresh_thumbnails">Rebuild thumbnails</span>
+              </button>
+              <button id="force-art" class="button secondary" data-i18n="force_art">Force artwork download (current language)</button>
+            </div>
+            <p id="cache-details" class="muted"></p>
+          </details>
+        </section>
+
+        <section data-settings-section="about" class="hidden about">
+          <img src="../assets/logo.svg" alt="">
+          <h2>SSSM</h2>
+          <p>Steam Screenshot Manager</p>
+          <p id="about-version" class="muted"></p>
+          <p class="muted" data-i18n="about_tagline">A lightweight screenshot browser made for Steam players.</p>
+          <div class="badges">
+            <span data-i18n="free">Free</span>
+            <span data-i18n="no_ads">No ads</span>
+            <span data-i18n="no_tracking">No tracking</span>
+          </div>
+          <div class="button-row wrap">
+            <button id="github" class="button secondary">GitHub</button>
+            <button id="open-logs" class="button secondary" data-i18n="open_logs">Open logs</button>
+            <button id="check-updates" class="button secondary" data-i18n="check_updates">Check for updates</button>
+          </div>
+          <p id="update-status" class="muted" role="status"></p>
+          <p class="muted beta-terms" data-i18n="beta_terms"></p>
+          <small data-i18n="credits">Built with Python, pywebview, WebView2 and Pillow.</small>
+        </section>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 更新通知バナー -->
+  <aside id="update-notice" class="update-notice hidden" role="status">
+    <strong></strong>
+    <div class="button-row">
+      <button id="update-now" class="button primary" data-i18n="update_now">Update</button>
+      <button id="update-later" class="button secondary" data-i18n="update_later">Later</button>
+      <button id="update-notes" class="button secondary" data-i18n="release_notes">Release notes</button>
+    </div>
+  </aside>
+
+  <!-- 進捗カード -->
+  <div id="progress" class="progress-card hidden">
+    <div class="progress-top">
+      <div>
+        <strong id="progress-label"></strong>
+        <span id="progress-count"></span>
+      </div>
+      <button id="progress-cancel" class="text-button" data-i18n="cancel">Cancel</button>
+    </div>
+    <div class="progress-track"><span id="progress-fill"></span></div>
+    <small id="progress-counts"></small>
+    <small id="progress-eta"></small>
+    <p id="progress-note" class="muted"></p>
+    <button id="progress-logs" class="text-button" data-i18n="open_logs">Open logs</button>
+  </div>
+
+  <!-- 確認モーダル -->
+  <div id="modal" class="modal hidden" role="alertdialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="modal-title"></h2>
+      <p id="modal-body"></p>
+      <div class="button-row end">
+        <button id="modal-cancel" class="button secondary" data-i18n="cancel">Cancel</button>
+        <button id="modal-confirm" class="button danger" data-i18n="confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

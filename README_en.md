@@ -1,0 +1,118 @@
+<div align="center">
+
+<img src="assets/logo.svg" alt="SSSM logo" width="96" height="96">
+
+# SSSM — Steam Screenshot Manager
+
+**A lightweight, portable Windows app to revisit your Steam screenshots by game, date, and Memories.**
+
+[日本語 README](README.md) · [Releases](https://github.com/luxsun-dev/SSSM/releases) · [Build from Source](BUILDING.md) · [License (MIT)](LICENSE)
+
+![License: MIT](https://img.shields.io/badge/License-MIT-4da8e8.svg)
+![Platform: Windows 10/11 x64](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-1e293b.svg)
+![Portable](https://img.shields.io/badge/Distribution-Portable%20ZIP-22c55e.svg)
+![Languages: 9](https://img.shields.io/badge/Languages-9-7c6cff.svg)
+
+</div>
+
+---
+
+> **Open Source for Transparency & Safety**
+>
+> Both the **full source code** and **portable executable (EXE)** are published under the [MIT License](LICENSE). There are no ads, no tracking, no account required, and your screenshots never leave your PC.
+
+---
+
+## Screenshots
+
+### Library
+![SSSM Library View](docs/images/library.png)
+
+### Date-grouped Gallery
+![SSSM Detail Gallery](docs/images/detail.png)
+
+### Lightbox Viewer
+![SSSM Lightbox Viewer](docs/images/viewer.png)
+
+### Memories
+![SSSM Memories Slideshow](docs/images/memories.png)
+
+### Settings (Streamer Mode ON)
+![SSSM Settings View](docs/images/settings.png)
+
+---
+
+## Key Features
+
+- **Automatic Steam detection & multi-account support** — Detects Steam and local accounts automatically, plus optional manual folders.
+- **Fast batch metadata & artwork refresh** — Uses Steam's `IStoreBrowseService/GetItems/v1` (no API key required) plus bounded parallel CDN downloads to check hundreds of games in seconds, with adaptive rate-limit and timeout recovery.
+- **Automatic artwork change detection** — Detects updated official game headers (seasonal swaps, etc.) via URL, `last_modified`, and `ETag` validation.
+- **Library filtering & sorting** — Search (`Ctrl+K`), favorites (★), source filters (All / Favorites / Steam / Manual), and favorites-first sorting.
+- **Realtime capture sync** — Detects new F12 Steam screenshots and pushes them to the UI without restarting.
+- **Clean date-grouped gallery** — Collapsible date groups, thumbnail density toggle (Small / Medium / Large), filename/date filter, and on-demand lightweight thumbnail caching.
+- **Enhanced lightbox viewer** — Zoom (wheel / `+`·`−` / double-click), Fit / 100% toggle, pan, neighbor preloading, metadata details panel (`I`), copy to clipboard (`Ctrl+C`), Reveal in Explorer, and safe Windows Recycle Bin deletion.
+- **Multi-selection** — Select all, Clear selection, and `Shift+click` range selection.
+- **Memories** — Multi-game, cross-year slideshow with 3 speed presets (hidden games are always excluded).
+- **Privacy controls** — **Streamer Mode** masks local paths, account names, and filenames in the UI; **Hidden Games** lets you tuck titles away.
+- **Fully portable** — Settings, caches, logs, and WebView2 profile stay inside `data/` beside `SSSM.exe`.
+- **9 languages** — 日本語 / English / 简体中文 / 繁體中文 / Русский / Español / Português (Brasil) / Deutsch / 한국어.
+
+---
+
+## Requirements
+
+- Windows 10 / 11 (x64)
+- Microsoft Edge WebView2 Runtime (x64)
+- Microsoft .NET Framework 4.8 or later (x64; 4.8.1 works)
+- No Python installation or installer required for the Portable package.
+
+> Windows SmartScreen may show a warning on first run for unsigned executables. Verify the download source and `.sha256` checksum before running.
+
+---
+
+## Installation
+
+1. Download `SSSM_Portable_v<VERSION>.zip` from [GitHub Releases](https://github.com/luxsun-dev/SSSM/releases).
+2. Extract the entire archive to a writable folder.
+3. Run `SSSM_Portable/SSSM.exe`.
+
+Keep `SSSM.exe`, `SSSMUpdater.exe`, `SSSM.exe.config`, `LICENSE`, and `_internal/` together. Steam recordings and videos are not supported.
+
+### Manual Update Precautions
+
+Avoid extracting a new ZIP directly over an existing SSSM folder (it can create nested folders or leave stale files inside `_internal/`).
+
+1. **Recommended**: Extract the new ZIP into a brand-new folder, then copy only your existing `data/` folder beside the new `SSSM.exe`.
+2. **In place**: Back up `data/`, remove every file and folder except `data/`, and place the newly extracted files there.
+
+---
+
+## Privacy & Network
+
+- No ads, no tracking, no SSSM account, and no Steam API key required.
+- Steam login credentials are never requested.
+- Screenshots stay on your PC and are never uploaded to an SSSM server.
+- **HTTPS requests made**:
+  - Steam (`api.steampowered.com` / `store.steampowered.com` / `*.steamstatic.com`) for localized titles and official artwork.
+  - GitHub (`api.github.com` / `github.com`) for update checks and downloads.
+- Offline browsing of local screenshots works even when network services are unreachable.
+- Diagnostic logs (`data/logs/sssm.log`) may contain local paths; review them before sharing.
+
+---
+
+## Building from Source
+
+See [BUILDING.md](BUILDING.md) for reproducible build instructions.
+
+---
+
+## Contributing
+
+Bug reports, ideas, and pull requests are welcome via [Issues / Pull Requests](https://github.com/luxsun-dev/SSSM/issues). Please read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing.
+
+---
+
+## License
+
+SSSM is licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 luxsun-dev`).  
+Third-party license notices are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

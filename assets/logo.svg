@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SSSM">
+  <defs>
+    <linearGradient id="sssm-bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14233c"/>
+      <stop offset="0.55" stop-color="#0d1728"/>
+      <stop offset="1" stop-color="#09101c"/>
+    </linearGradient>
+    <linearGradient id="sssm-rim" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6ce5ff"/>
+      <stop offset="0.52" stop-color="#3c9cff"/>
+      <stop offset="1" stop-color="#7c6cff"/>
+    </linearGradient>
+    <linearGradient id="sssm-lens" x1="28" y1="30" x2="100" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7bf0ff"/>
+      <stop offset="0.5" stop-color="#3ea6ff"/>
+      <stop offset="1" stop-color="#8b74ff"/>
+    </linearGradient>
+    <linearGradient id="sssm-peak" x1="34" y1="54" x2="94" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#96f2ff"/>
+      <stop offset="1" stop-color="#3d8bff"/>
+    </linearGradient>
+    <radialGradient id="sssm-glow" cx="70%" cy="28%" r="58%">
+      <stop stop-color="#5cd8ff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#5cd8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- ベースバッジ -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#sssm-bg)" stroke="url(#sssm-rim)" stroke-width="5"/>
+  <rect x="11" y="11" width="106" height="106" rx="25" fill="url(#sssm-glow)"/>
+  <!-- ファインダー四隅ブラケット -->
+  <g stroke="url(#sssm-lens)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M26 46V34a8 8 0 0 1 8-8h12"/>
+    <path d="M82 26h12a8 8 0 0 1 8 8v12"/>
+    <path d="M102 82v12a8 8 0 0 1-8 8H82"/>
+    <path d="M46 102H34a8 8 0 0 1-8-8V82"/>
+  </g>
+  <!-- スクリーンショットフレーム（奥行きと山並み＋太陽スパーク） -->
+  <rect x="33" y="37" width="62" height="54" rx="10" fill="#101f35" stroke="url(#sssm-rim)" stroke-width="4.5"/>
+  <path d="M35 80 54 58l14 14 10-10 15 18v5a4 4 0 0 1-4 4H39a4 4 0 0 1-4-4Z" fill="url(#sssm-peak)"/>
+  <path d="M55 89 72 68l18 21Z" fill="#234878" opacity="0.55"/>
+  <circle cx="77" cy="52" r="6.5" fill="#e9fbff"/>
+  <!-- シャッターハイライトスパーク -->
+  <path d="M77 40l1.4 3.6 3.6 1.4-3.6 1.4L77 50l-1.4-3.6-3.6-1.4 3.6-1.4Z" fill="#8df3ff" opacity="0.85" transform="translate(15 -14) scale(0.75)"/>
+</svg>
