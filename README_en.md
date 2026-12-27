@@ -22,12 +22,21 @@
 > Kept hitting F12 and now you have thousands—or tens of thousands—of screenshots?  
 > **Struggling to revisit favorite moments or track down screenshots from rare delisted games and long-gone demos?**
 >
-> **SSSM** is a fast, clean, portable Windows desktop browser built for Steam players who love taking and revisiting screenshots.
+> **SSSM** is a fast, clean, portable Windows desktop browser built for Steam players who love taking and revisiting screenshots.  
+> It also includes a built-in **in-app auto-updater** (`Settings → About → Check for updates`), so you can stay up to date in one click.
 
----
-
-> **Open Source for Transparency & Safety**
+> [!IMPORTANT]
+> **Windows SmartScreen Notice on First Launch**
 >
+> Because SSSM is an independent, open-source, unsigned executable (without a commercial code-signing certificate), Windows SmartScreen (**"Windows protected your PC"**) may appear on first launch.
+>
+> - The **full source code** and release **`.sha256` checksums** are published in this repository so you can inspect everything or build from source yourself.
+> - If you choose to use the prebuilt Portable ZIP, please verify the download and unblock it **at your own discretion** (do not disable Windows security globally):
+>   1. On the SmartScreen dialog: click **More info** → **Run anyway**.
+>   2. Or before extracting: right-click the downloaded `.zip` → **Properties** → check **Unblock** → **OK**, then extract.
+
+> [!NOTE]
+> **Open Source for Transparency & Safety**  
 > Both the **full source code** and **portable executable (EXE)** are published under the [MIT License](LICENSE). There are no ads, no tracking, no account required, and your screenshots never leave your PC.
 
 ---
