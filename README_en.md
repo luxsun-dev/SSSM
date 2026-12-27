@@ -28,9 +28,9 @@
 > [!IMPORTANT]
 > **Windows SmartScreen Notice on First Launch**
 >
-> Because SSSM is an independent, open-source, unsigned executable (without a commercial code-signing certificate), Windows SmartScreen (**"Windows protected your PC"**) may appear on first launch.
+> Because SSSM is an **independent, free, open-source app without a paid digital code-signing certificate**, Windows SmartScreen (**"Windows protected your PC"**) may appear on first launch—a common warning for unsigned indie software on Windows.
 >
-> - The **full source code** and release **`.sha256` checksums** are published in this repository so you can inspect everything or build from source yourself.
+> - The **full source code** and release **`.sha256` checksums** are published in this repository so you can inspect everything or build from source yourself via [BUILDING.md](BUILDING.md).
 > - If you choose to use the prebuilt Portable ZIP, please verify the download and unblock it **at your own discretion** (do not disable Windows security globally):
 >   1. On the SmartScreen dialog: click **More info** → **Run anyway**.
 >   2. Or before extracting: right-click the downloaded `.zip` → **Properties** → check **Unblock** → **OK**, then extract.
@@ -97,7 +97,7 @@ Keep `SSSM.exe`, `SSSMUpdater.exe`, `SSSM.exe.config`, `LICENSE`, and `_internal
 
 ### Windows SmartScreen Notice
 
-Because SSSM is an independent, open-source, unsigned executable (without a commercial code-signing certificate), Windows SmartScreen ("Windows protected your PC") may appear on first launch.
+Because SSSM is an **independent, free, open-source app without a paid digital code-signing certificate**, Windows SmartScreen ("Windows protected your PC") may appear on first launch.
 
 - Full source code is publicly available in this repository, and every release includes a `.sha256` checksum file.
 - You can inspect the code or build from source yourself via [BUILDING.md](BUILDING.md).
