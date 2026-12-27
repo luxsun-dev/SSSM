@@ -382,14 +382,48 @@ svg {
   pointer-events: none;
   transition: transform 0.2s;
 }
-.game-card:hover .game-art img,
-.game-card:hover .game-art .placeholder { transform: scale(1.025); }
+.game-card:hover .game-art img { transform: scale(1.025); }
 .game-art .placeholder {
   position: absolute;
   inset: 0;
-  background: url("../assets/placeholder.jpg") center / cover no-repeat;
-  transition: transform 0.2s;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(143, 162, 184, 0.035) 0 10px,
+      transparent 10px 20px
+    ),
+    linear-gradient(135deg, var(--art-a), var(--art-b));
+  color: var(--muted);
 }
+.game-art .placeholder::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(143, 162, 184, 0.22);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.game-art .placeholder-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: rgba(11, 16, 24, 0.36);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: transform 0.2s, border-color 0.2s;
+}
+body.light .game-art .placeholder-badge {
+  background: rgba(255, 255, 255, 0.72);
+}
+.game-card:hover .game-art .placeholder-badge {
+  transform: scale(1.04);
+  border-color: var(--hover-line);
+}
+.game-art .placeholder-badge svg { width: 26px; height: 26px; opacity: 0.85; }
 .game-art:has(img) .placeholder { display: none; }
 
 .favorite {

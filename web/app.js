@@ -416,7 +416,7 @@ function renderGames() {
       card.className = "game-card";
       card.tabIndex = 0;
       card.dataset.appid = game.appid;
-      card.innerHTML = `<div class="game-art"><div class="placeholder" aria-hidden="true"></div><button class="favorite" type="button">${icon("i-star")}</button></div><div class="game-info"><div class="game-title"></div><div class="game-meta"><span></span><span></span></div></div>`;
+      card.innerHTML = `<div class="game-art"><div class="placeholder" aria-hidden="true"><span class="placeholder-badge">${icon("i-image-off")}</span></div><button class="favorite" type="button">${icon("i-star")}</button></div><div class="game-info"><div class="game-title"></div><div class="game-meta"><span></span><span></span></div></div>`;
       const id = game.appid;
       card.onclick = () => {
         const g = games.find(x => x.appid === id);
