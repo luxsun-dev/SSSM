@@ -183,6 +183,46 @@ class BackendTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertTrue(self.api.metadata["123"]["favorite"])
 
+    def test_delete_all_screenshots_prunes_empty_game_and_restore_skips_zero(self):
+        """ゲーム内の全スクリーンショット削除で即座に一覧から除外され、再起動復元でも0枚ゲームが出ないこと。"""
+        self.api.scan_library()
+        self.assertIn("123", self.api.games)
+
+        def recycle_mock(files):
+            for file in files:
+                if file.is_file():
+                    file.unlink()
+            return len(files)
+
+        with patch("sssm.backend.recycle_files", side_effect=recycle_mock):
+            result = self.api.delete_images("123", ["safe.jpg"])
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["deleted"], 1)
+        self.assertEqual(result["remaining"], 0)
+        self.assertTrue(result["removed"])
+        self.assertNotIn("123", self.api.games)
+        self.assertNotIn("123", self.api.shot_index)
+
+        # キャッシュファイルに万が一0枚ゲームが保存されていてもrestore_libraryで無視されること
+        lib_file = self.api.paths.cache / "library.json"
+        saved = json.loads(lib_file.read_text(encoding="utf-8"))
+        saved["games"] = [dict(appid="123", name="Empty", source="steam", path=str(self.shots.resolve()), count=0, size="0 B", latest=0)]
+        lib_file.write_text(json.dumps(saved), encoding="utf-8")
+        reloaded = SSSMApi(self.api.paths)
+        self.assertNotIn("123", reloaded.games)
+        reloaded.shutdown()
+
+    def test_list_screenshots_prunes_externally_emptied_game(self):
+        """外部でフォルダ内の画像を全削除した後に一覧取得すると0枚ゲームを除外すること。"""
+        self.api.scan_library()
+        (self.shots / "safe.jpg").unlink()
+        res = self.api.list_screenshots("123")
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["removed"])
+        self.assertIsNone(res["game"])
+        self.assertEqual(res["images"], [])
+        self.assertNotIn("123", self.api.games)
+
     def test_thumbnail_rebuild_and_preferred_uri(self):
         self.api.scan_library()
         result = self.api.refresh_thumbnails()

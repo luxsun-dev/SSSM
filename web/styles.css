@@ -382,15 +382,14 @@ svg {
   pointer-events: none;
   transition: transform 0.2s;
 }
-.game-card:hover .game-art img { transform: scale(1.025); }
+.game-card:hover .game-art img,
+.game-card:hover .game-art .placeholder { transform: scale(1.025); }
 .game-art .placeholder {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
+  background: url("../assets/placeholder.jpg") center / cover no-repeat;
+  transition: transform 0.2s;
 }
-.game-art .placeholder svg { width: 42px; height: 42px; }
 .game-art:has(img) .placeholder { display: none; }
 
 .favorite {

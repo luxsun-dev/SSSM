@@ -416,7 +416,7 @@ function renderGames() {
       card.className = "game-card";
       card.tabIndex = 0;
       card.dataset.appid = game.appid;
-      card.innerHTML = `<div class="game-art"><div class="placeholder">${icon("i-image")}</div><button class="favorite" type="button">${icon("i-star")}</button></div><div class="game-info"><div class="game-title"></div><div class="game-meta"><span></span><span></span></div></div>`;
+      card.innerHTML = `<div class="game-art"><div class="placeholder" aria-hidden="true"></div><button class="favorite" type="button">${icon("i-star")}</button></div><div class="game-info"><div class="game-title"></div><div class="game-meta"><span></span><span></span></div></div>`;
       const id = game.appid;
       card.onclick = () => {
         const g = games.find(x => x.appid === id);
@@ -870,6 +870,14 @@ async function syncDetail(initial = false) {
         shotNodes.delete(name);
       }
     }
+    if (r.removed || !r.game) {
+      games = games.filter(g => g.appid !== id);
+      renderGames();
+      renderSummary();
+      closeViewer();
+      closeDetail();
+      return;
+    }
     if (r.game) {
       currentGame = r.game;
       const n = games.findIndex(g => g.appid === id);
@@ -1154,9 +1162,25 @@ function requestDelete(files) {
         renderDetailHeader();
         updateSelection();
         toast(t("moved_recycle", { count: r.deleted }));
-        if (!$("#viewer").classList.contains("hidden")) {
-          viewerIndex = Math.min(viewerIndex, Math.max(0, visibleImages.length - 1));
-          updateViewer();
+        if (r.removed || images.length === 0) {
+          const removedId = currentGame.appid;
+          games = games.filter(g => g.appid !== removedId);
+          renderGames();
+          renderSummary();
+          closeViewer();
+          closeDetail();
+        } else {
+          if (currentGame) {
+            currentGame.count = images.length;
+            const idx = games.findIndex(g => g.appid === currentGame.appid);
+            if (idx >= 0) games[idx].count = images.length;
+            renderGames();
+            renderSummary();
+          }
+          if (!$("#viewer").classList.contains("hidden")) {
+            viewerIndex = Math.min(viewerIndex, Math.max(0, visibleImages.length - 1));
+            updateViewer();
+          }
         }
       } else {
         toast(t("delete_failed"), true);

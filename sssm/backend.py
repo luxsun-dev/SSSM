@@ -393,7 +393,24 @@ class SSSMApi:
                     recycle_files(list(dict.fromkeys(targets)))
             else:
                 recycle_files(list(dict.fromkeys(targets)))
-            return self._ok(deleted=deleted)
+            # 削除直後に件数を再集計し、0枚になったゲームは即座にライブラリから除外して永続化する
+            index_fn = getattr(self, "_index_folder", None)
+            remaining = None
+            removed = False
+            if callable(index_fn):
+                entries = index_fn(str(appid), root, prune_empty=True)
+                remaining = len(entries)
+                removed = str(appid) not in self.games
+                save_fn = getattr(self, "save_library", None)
+                if callable(save_fn):
+                    save_fn()
+                self._emit_ui_event({
+                    "type": "library_changed",
+                    "appids": [str(appid)],
+                    "revision": getattr(self, "revision", 0),
+                    "live_status": getattr(self, "live_status", "live_ready"),
+                })
+            return self._ok(deleted=deleted, remaining=remaining, removed=removed)
         except OSError:
             self.paths.logger.exception("Recycle Bin operation failed")
             return self._error("delete_failed", "Screenshots could not be moved to the Recycle Bin.")

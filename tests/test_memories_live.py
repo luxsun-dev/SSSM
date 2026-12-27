@@ -119,7 +119,7 @@ class RC5Tests(unittest.TestCase):
         self.assertEqual(self.api.games['456']['count'],1)
         path.unlink()
         deadline=time.monotonic()+8
-        while self.api.games['123']['count']!=0 and time.monotonic()<deadline:time.sleep(.1)
-        self.assertEqual(self.api.games['123']['count'],0)
+        while '123' in self.api.games and time.monotonic()<deadline:time.sleep(.1)
+        self.assertNotIn('123',self.api.games)
 
 if __name__=='__main__':unittest.main()

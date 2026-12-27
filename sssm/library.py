@@ -205,6 +205,9 @@ class LibraryMixin:
                     raise ValueError('Invalid library entry')
                 if not isinstance(game['name'], str) or not isinstance(game['latest'], (int, float)):
                     raise ValueError('Invalid library summary')
+                # スクリーンショットが0枚になったゲームは復元しない
+                if game['count'] == 0:
+                    continue
                 restored[appid] = game
             self.games = restored
             self.allowed_roots = {Path(g['path']) for g in restored.values()}
@@ -231,7 +234,18 @@ class LibraryMixin:
         self.cached_stats = self.cache_stats()
         return self._ok(cache=self.cached_stats)
 
-    def _index_folder(self, appid, root):
+    def _prune_empty_game(self, appid):
+        """スクリーンショットが0枚になったゲームを一覧・監視対象から除外する。"""
+        with self.lock:
+            removed = self.games.pop(appid, None) is not None
+            self.shot_index.pop(appid, None)
+            if removed:
+                self.allowed_roots = {Path(g['path']).resolve() for g in self.games.values()}
+                self.library_revision += 1
+                self.revision += 1
+        return removed
+
+    def _index_folder(self, appid, root, prune_empty=False):
         entries = {}
         watcher = self.live_watcher
         pending = set()
@@ -254,6 +268,9 @@ class LibraryMixin:
                     continue
         except OSError:
             pass
+        if prune_empty and not entries:
+            self._prune_empty_game(appid)
+            return entries
         with self.lock:
             changed = self.shot_index.get(appid) != entries
             self.shot_index[appid] = entries
@@ -277,7 +294,10 @@ class LibraryMixin:
         root = Path(game['path']).resolve()
         if root not in self.allowed_roots:
             return self._error('path_not_allowed', 'Folder not allowed')
-        entries = self._index_folder(appid, root)
+        entries = self._index_folder(appid, root, prune_empty=True)
+        if appid not in self.games:
+            self.save_library()
+            return self._ok(images=[], game=None, removed=True)
         ordered = sorted(entries.values(), key=lambda s: (s['timestamp'], s['filename']), reverse=True)
         result = []
         missing = []
@@ -480,14 +500,28 @@ class SteamWatcher:
                 if resync:
                     apps.update(p.name for p in self.remote.iterdir() if p.is_dir() and p.name.isdigit())
                 changed_apps = sorted(apps)
+                pending_apps = set()
+                with self.lock:
+                    for raw in self.pending:
+                        try:
+                            parts = Path(raw).resolve().relative_to(self.remote).parts
+                            if parts and parts[0].isdigit():
+                                pending_apps.add(parts[0])
+                        except (OSError, ValueError):
+                            pass
+                pruned_any = False
                 for appid in changed_apps:
                     root = self.remote / appid / 'screenshots'
                     with self.api.lock:
                         if appid not in self.api.games and root.is_dir():
                             self.api.games[appid] = dict(appid=appid, name='Game ' + appid, source='steam', path=str(root), count=0, size='0 B', latest=0)
                             self.api.allowed_roots.add(root.resolve())
-                    self.api._index_folder(appid, root)
-                    self.api.paths.logger.info('Screenshot live update app=%s count=%s', appid, len(self.api.shot_index.get(appid, {})))
+                    entries = self.api._index_folder(appid, root, prune_empty=(appid not in pending_apps))
+                    if not entries and appid not in self.api.games:
+                        pruned_any = True
+                    self.api.paths.logger.info('Screenshot live update app=%s count=%s', appid, len(entries))
+                if pruned_any:
+                    self.api.save_library()
                 if changed_apps:
                     # UI側のアイドル常時ポーリング廃止に伴い変更内容を直接Push通知する
                     self.api._emit_ui_event({
