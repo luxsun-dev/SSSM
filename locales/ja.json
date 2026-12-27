@@ -209,5 +209,7 @@
   "file_size": "ファイルサイズ",
   "captured_at": "撮影日時",
   "filename": "ファイル名",
-  "reveal_failed": "フォルダを開けませんでした。"
+  "reveal_failed": "フォルダを開けませんでした。",
+  "filter_unavailable": "配信終了",
+  "delisted_badge": "配信終了"
 }

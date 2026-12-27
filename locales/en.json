@@ -209,5 +209,7 @@
   "file_size": "File size",
   "captured_at": "Captured",
   "filename": "Filename",
-  "reveal_failed": "Could not open file location."
+  "reveal_failed": "Could not open file location.",
+  "filter_unavailable": "Delisted",
+  "delisted_badge": "Delisted"
 }

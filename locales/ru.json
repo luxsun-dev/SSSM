@@ -209,5 +209,7 @@
   "file_size": "Размер файла",
   "captured_at": "Снято",
   "filename": "Имя файла",
-  "reveal_failed": "Не удалось открыть расположение файла."
+  "reveal_failed": "Не удалось открыть расположение файла.",
+  "filter_unavailable": "Удалённые",
+  "delisted_badge": "Удалена"
 }

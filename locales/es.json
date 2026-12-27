@@ -209,5 +209,7 @@
   "file_size": "Tamaño",
   "captured_at": "Capturada",
   "filename": "Archivo",
-  "reveal_failed": "No se pudo abrir la ubicación del archivo."
+  "reveal_failed": "No se pudo abrir la ubicación del archivo.",
+  "filter_unavailable": "Retirados",
+  "delisted_badge": "Retirado"
 }

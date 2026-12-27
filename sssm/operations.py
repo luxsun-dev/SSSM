@@ -335,6 +335,7 @@ class SSSMApi(UpdateMixin, LibraryMixin, BaseApi):
         game['name'] = local.get('name') or meta.get('local_name') or game.get('local_name') or meta.get('name') or game['name']
         game['favorite'] = bool(meta.get('favorite'))
         game['hidden'] = appid in self.settings.get('hidden_appids', [])
+        game['unavailable'] = bool(local.get('unavailable') or local.get('placeholder')) if appid.isdigit() else False
         game['image'] = ''
         game['artwork_key'] = ''
         for path in ((self.artwork.path(appid, language), self.artwork.path(appid, 'default')) if appid.isdigit() else ()):

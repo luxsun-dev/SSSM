@@ -17,6 +17,15 @@
 
 ---
 
+## For Fellow Screenshot Enthusiasts
+
+> Kept hitting F12 and now you have thousands—or tens of thousands—of screenshots?  
+> **Struggling to revisit favorite moments or track down screenshots from rare delisted games and long-gone demos?**
+>
+> **SSSM** is a fast, clean, portable Windows desktop browser built for Steam players who love taking and revisiting screenshots.
+
+---
+
 > **Open Source for Transparency & Safety**
 >
 > Both the **full source code** and **portable executable (EXE)** are published under the [MIT License](LICENSE). There are no ads, no tracking, no account required, and your screenshots never leave your PC.
@@ -46,14 +55,15 @@
 
 - **Automatic Steam detection & multi-account support** — Detects Steam and local accounts automatically, plus optional manual folders.
 - **Fast batch metadata & artwork refresh** — Uses Steam's `IStoreBrowseService/GetItems/v1` (no API key required) plus bounded parallel CDN downloads to check hundreds of games in seconds, with adaptive rate-limit and timeout recovery.
-- **Automatic artwork change detection** — Detects updated official game headers (seasonal swaps, etc.) via URL, `last_modified`, and `ETag` validation.
-- **Library filtering & sorting** — Search (`Ctrl+K`), favorites (★), source filters (All / Favorites / Steam / Manual), and favorites-first sorting.
-- **Realtime capture sync** — Detects new F12 Steam screenshots and pushes them to the UI without restarting.
+- **Automatic artwork change detection** — Detects updated official game headers via URL, `last_modified`, and `ETag` validation. Games without official artwork display a clean, universal textless "no artwork" placeholder.
+- **Delisted game filter & badge** — Search (`Ctrl+K`), favorites (★), favorites-first sorting, and source filters (**All / Favorites / Steam / Manual / Delisted**) so you can view only rare delisted games, removed demos, and past playtests (marked with a subtle `Delisted` badge).
+- **Realtime capture sync & automatic empty-game cleanup** — Detects new F12 Steam screenshots and pushes them to the UI without restarting; games with all screenshots deleted (0 remaining) are automatically removed from the library.
 - **Clean date-grouped gallery** — Collapsible date groups, thumbnail density toggle (Small / Medium / Large), filename/date filter, and on-demand lightweight thumbnail caching.
 - **Enhanced lightbox viewer** — Zoom (wheel / `+`·`−` / double-click), Fit / 100% toggle, pan, neighbor preloading, metadata details panel (`I`), copy to clipboard (`Ctrl+C`), Reveal in Explorer, and safe Windows Recycle Bin deletion.
 - **Multi-selection** — Select all, Clear selection, and `Shift+click` range selection.
 - **Memories** — Multi-game, cross-year slideshow with 3 speed presets (hidden games are always excluded).
 - **Privacy controls** — **Streamer Mode** masks local paths, account names, and filenames in the UI; **Hidden Games** lets you tuck titles away.
+- **In-app auto-updater** — Check for new GitHub Releases and update in one click while preserving your `data/` folder.
 - **Fully portable** — Settings, caches, logs, and WebView2 profile stay inside `data/` beside `SSSM.exe`.
 - **9 languages** — 日本語 / English / 简体中文 / 繁體中文 / Русский / Español / Português (Brasil) / Deutsch / 한국어.
 
@@ -66,8 +76,6 @@
 - Microsoft .NET Framework 4.8 or later (x64; 4.8.1 works)
 - No Python installation or installer required for the Portable package.
 
-> Windows SmartScreen may show a warning on first run for unsigned executables. Verify the download source and `.sha256` checksum before running.
-
 ---
 
 ## Installation
@@ -78,8 +86,24 @@
 
 Keep `SSSM.exe`, `SSSMUpdater.exe`, `SSSM.exe.config`, `LICENSE`, and `_internal/` together. Steam recordings and videos are not supported.
 
-### Manual Update Precautions
+### Windows SmartScreen Notice
 
+Because SSSM is an independent, open-source, unsigned executable (without a commercial code-signing certificate), Windows SmartScreen ("Windows protected your PC") may appear on first launch.
+
+- Full source code is publicly available in this repository, and every release includes a `.sha256` checksum file.
+- You can inspect the code or build from source yourself via [BUILDING.md](BUILDING.md).
+- If you choose to run the prebuilt Portable package, please review the source/checksum and proceed **at your own discretion** (do not disable Windows security globally):
+  - **On the SmartScreen dialog**: click **More info** → **Run anyway**.
+  - **Before extracting**: right-click the downloaded `.zip` → **Properties** → check **Unblock** → **OK**, then extract.
+
+---
+
+## In-App Updates & Manual Update
+
+### Automatic In-App Update (Recommended)
+Open **Settings → About → Check for updates** to check GitHub Releases (automatic checks also run quietly about once every 24 hours). Clicking **Update** downloads the ZIP, verifies SHA-256, replaces application files while preserving `data/`, and restarts SSSM automatically (with rollback on failure).
+
+### Manual Update Precautions
 Avoid extracting a new ZIP directly over an existing SSSM folder (it can create nested folders or leave stale files inside `_internal/`).
 
 1. **Recommended**: Extract the new ZIP into a brand-new folder, then copy only your existing `data/` folder beside the new `SSSM.exe`.

@@ -290,7 +290,7 @@ function applyFavoriteFirst(enabled) {
 }
 
 function applyLibraryFilter(filter) {
-  libraryFilter = ["all", "favorites", "steam", "manual"].includes(filter) ? filter : "all";
+  libraryFilter = ["all", "favorites", "steam", "manual", "unavailable"].includes(filter) ? filter : "all";
   $$("#library-filter button").forEach(b => {
     const active = b.dataset.filter === libraryFilter;
     b.classList.toggle("active", active);
@@ -388,6 +388,7 @@ function filteredGames() {
       if (libraryFilter === "favorites" && !g.favorite) return false;
       if (libraryFilter === "steam" && g.source !== "steam") return false;
       if (libraryFilter === "manual" && g.source !== "manual") return false;
+      if (libraryFilter === "unavailable" && !(g.source === "steam" && g.unavailable)) return false;
       return displayName(g).toLocaleLowerCase().includes(term);
     }),
     displayName,
@@ -461,6 +462,18 @@ function renderGames() {
       badge.textContent = t("hidden_badge");
     } else {
       badge?.remove();
+    }
+
+    let delisted = card.querySelector(".delisted-badge");
+    if (game.source === "steam" && game.unavailable) {
+      if (!delisted) {
+        delisted = document.createElement("span");
+        delisted.className = "delisted-badge";
+        card.querySelector(".game-art").append(delisted);
+      }
+      delisted.textContent = t("delisted_badge");
+    } else {
+      delisted?.remove();
     }
 
     const title = card.querySelector(".game-title");

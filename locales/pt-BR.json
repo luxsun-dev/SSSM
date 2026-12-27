@@ -209,5 +209,7 @@
   "file_size": "Tamanho",
   "captured_at": "Capturada em",
   "filename": "Arquivo",
-  "reveal_failed": "Não foi possível abrir o local do arquivo."
+  "reveal_failed": "Não foi possível abrir o local do arquivo.",
+  "filter_unavailable": "Removidos",
+  "delisted_badge": "Removido"
 }

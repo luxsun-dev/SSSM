@@ -209,5 +209,7 @@
   "file_size": "檔案大小",
   "captured_at": "拍攝時間",
   "filename": "檔案名稱",
-  "reveal_failed": "無法開啟檔案所在位置。"
+  "reveal_failed": "無法開啟檔案所在位置。",
+  "filter_unavailable": "已下架",
+  "delisted_badge": "已下架"
 }

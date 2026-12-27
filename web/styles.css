@@ -484,6 +484,22 @@ body.light .game-art .placeholder-badge {
 }
 .game-meta { color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; }
 .hidden-badge { display: block; color: var(--muted); margin-top: 5px; font-size: 12px; }
+.delisted-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  background: rgba(11, 16, 24, 0.82);
+  border: 1px solid rgba(255, 198, 107, 0.45);
+  color: #ffd58a;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
 
 /* 空状態表示 */
 .empty {

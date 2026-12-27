@@ -209,5 +209,7 @@
   "file_size": "파일 크기",
   "captured_at": "촬영 일시",
   "filename": "파일 이름",
-  "reveal_failed": "폴더 위치를 열 수 없습니다."
+  "reveal_failed": "폴더 위치를 열 수 없습니다.",
+  "filter_unavailable": "판매 종료",
+  "delisted_badge": "판매 종료"
 }

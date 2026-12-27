@@ -209,5 +209,7 @@
   "file_size": "Dateigröße",
   "captured_at": "Aufgenommen",
   "filename": "Dateiname",
-  "reveal_failed": "Ordner konnte nicht geöffnet werden."
+  "reveal_failed": "Ordner konnte nicht geöffnet werden.",
+  "filter_unavailable": "Entfernt",
+  "delisted_badge": "Entfernt"
 }

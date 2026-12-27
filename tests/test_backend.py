@@ -223,6 +223,18 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(res["images"], [])
         self.assertNotIn("123", self.api.games)
 
+    def test_display_game_marks_delisted_steam_games_unavailable(self):
+        """ストアから削除・配信終了したSteamゲームのみunavailable=Trueとして識別できること。"""
+        self.api.scan_library()
+        self.api.metadata["123"] = {"localized": {"ja": {"unavailable": True, "fallback": True}}}
+        self.api.set_language("ja")
+        shown = self.api._display_game(self.api.games["123"])
+        self.assertTrue(shown["unavailable"])
+
+        self.api.metadata["123"]["localized"]["ja"] = {"name": "Active Game", "unavailable": False}
+        shown_active = self.api._display_game(self.api.games["123"])
+        self.assertFalse(shown_active["unavailable"])
+
     def test_thumbnail_rebuild_and_preferred_uri(self):
         self.api.scan_library()
         result = self.api.refresh_thumbnails()
